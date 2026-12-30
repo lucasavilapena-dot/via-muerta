@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Vía muerta</title>
+<meta name="description" content="Terror en primera persona en el último metro de la noche. Te has dormido. Este no es tu tren.">
+<meta property="og:title" content="Vía muerta">
+<meta property="og:description" content="Terror en primera persona en el último metro de la noche. Te has dormido. Este no es tu tren.">
+<meta property="og:image" content="https://lucasavilapena-dot.github.io/via-muerta/portada.jpg">
+<meta property="og:url" content="https://lucasavilapena-dot.github.io/via-muerta/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-modo="carga">
+<canvas id="c" aria-label="Interior de un vagón de metro en 3D"></canvas>
+<div id="agua"><i></i></div>
+<div id="agujero"></div>
+<div id="negro"></div>
+
+<div id="hud">
+  <div id="mira"></div>
+  <div id="anillo"></div>
+  <div id="accion"><kbd id="tec" hidden>E</kbd><span id="que"></span></div>
+  <p id="aviso" role="status"></p>
+  <p id="hOjos"><kbd class="soloT">Espacio</kbd> <span class="soloT">Cerrar los ojos</span></p>
+  <p id="sub" aria-live="polite"></p>
+</div>
+<p id="fin"></p>
+
+<div id="tactil">
+  <div id="palanca"><i></i></div>
+  <button id="bPausa" type="button" aria-label="Pausa"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg></button>
+  <button id="bOjos" type="button">Ojos</button>
+  <button id="bLuz" type="button">Luz</button>
+  <button id="bUsar" type="button">Usar</button>
+</div>
+
+<section class="pant" id="menu" aria-label="Menú principal">
+  <div class="cartel"><h1>Vía muerta</h1></div>
+  <p class="lema">01:47. Te has dormido en el último metro. <br>Este no es tu tren.</p>
+  <nav class="linea">
+    <button id="jugar" type="button">Empezar</button>
+    <button id="seguir" type="button" hidden>Seguir donde lo dejé</button>
+    <button class="abreOp" type="button">Opciones</button>
+    <button id="abreCr" type="button">Créditos</button>
+  </nav>
+  <p class="nota">Sustos fuertes, gritos y luces que parpadean; los destellos se quitan en Opciones. Mejor con auriculares y a oscuras.</p>
+</section>
+
+<section class="pant" id="pausa" aria-label="Pausa">
+  <div class="cartel chico"><h2>Parada</h2></div>
+  <nav class="linea">
+    <button id="reanudar" type="button">Seguir jugando</button>
+    <button id="repetir" type="button">Repetir este coche</button>
+    <button class="abreOp" type="button">Opciones</button>
+    <button id="salir" type="button">Salir al título</button>
+  </nav>
+  <dl class="teclas">
+    <div><dt>W A S D</dt><dd>Andar</dd></div><div><dt>Mayús</dt><dd>Correr</dd></div><div><dt>E</dt><dd>Usar</dd></div><div><dt>F</dt><dd>Linterna</dd></div><div><dt>Espacio</dt><dd>Cerrar los ojos</dd></div><div><dt>P</dt><dd>Pausa</dd></div>
+  </dl>
+</section>
+
+<section class="pant" id="opciones" aria-label="Opciones">
+  <div class="cartel chico"><h2>Opciones</h2></div>
+  <form onsubmit="return false">
+    <label for="oVol">Volumen<input id="oVol" type="range" min="0" max="1" step=".05"></label>
+    <label for="oSen">Sensibilidad al mirar<input id="oSen" type="range" min=".3" max="2.5" step=".1"></label>
+    <label for="oCal">Calidad gráfica<select id="oCal"><option value="0">Baja (móvil)</option><option value="1">Media</option><option value="2">Alta</option></select></label>
+    <label for="oDes" class="si"><input id="oDes" type="checkbox">Luces que parpadean</label>
+    <label for="oSua" class="si"><input id="oSua" type="checkbox">Sustos más suaves</label>
+    <label for="oInv" class="si"><input id="oInv" type="checkbox">Invertir el eje vertical</label>
+    <button id="volver" type="button" class="boton">Volver</button>
+  </form>
+</section>
+
+<section class="pant" id="creditos" aria-label="Créditos">
+  <div class="cartel chico"><h2>Créditos</h2></div>
+  <div class="texto">
+    <p>Todo lo que pasa en esta línea es inventado: las estaciones, la compañía y los viajeros. Las caras no son de nadie.</p>
+    <p>Personajes hechos a partir de los modelos libres de MakeHuman (CC0). Vagón, estación y luz hechos en Blender. Motor gráfico: Three.js (MIT).</p>
+    <p>Voces sintéticas: Piper, con las voces davefx (CC0), sharvard (corpus Sharvard, CC BY 3.0) y daniela (CC BY-SA 4.0), y Kokoro (Apache 2.0), todas retocadas. Los demás sonidos se han creado para el juego.</p>
+    <p>Letra: Overpass, de Red Hat (SIL OFL).</p>
+    <button id="cierraCr" type="button" class="boton">Volver</button>
+  </div>
+</section>
+
+<section class="pant" id="final" aria-label="Final">
+  <div class="cartel"><h2 id="finT">Final de trayecto</h2></div>
+  <p class="lema" id="finX"></p>
+  <p id="finN"></p>
+  <button id="otra" type="button" class="boton">Volver al título</button>
+</section>
+
+<div id="carga"><div class="cartel chico"><p>Vía muerta</p></div><p id="cargaT">El tren está entrando</p><div class="via"><i id="barra"></i></div></div>
+<script type="module" src="juego.js"></script>
+</body>
+</html>
